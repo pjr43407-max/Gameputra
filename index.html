@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Lompat Katak</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+      background: #dff9fb;
+      font-family: Arial, sans-serif;
+    }
+
+    #game {
+      position: relative;
+      width: 600px;
+      height: 300px;
+      background: #7ed957;
+      overflow: hidden;
+      border: 3px solid #2c3e50;
+    }
+
+    #frog {
+      position: absolute;
+      bottom: 0;
+      left: 50px;
+      width: 40px;
+      height: 40px;
+      background: green;
+      border-radius: 50%;
+    }
+
+    #obstacle {
+      position: absolute;
+      bottom: 0;
+      right: -40px;
+      width: 30px;
+      height: 50px;
+      background: brown;
+      animation: move 2s linear infinite;
+    }
+
+    @keyframes move {
+      from { right: -40px; }
+      to { right: 640px; }
+    }
+
+    .jump {
+      animation: jump 0.5s;
+    }
+
+    @keyframes jump {
+      0% { bottom: 0; }
+      50% { bottom: 120px; }
+      100% { bottom: 0; }
+    }
+
+    #score {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<div>
+  <div id="game">
+    <div id="frog"></div>
+    <div id="obstacle"></div>
+  </div>
+  <div id="score">Skor: 0</div>
+</div>
+
+<script>
+  const frog = document.getElementById("frog");
+  const obstacle = document.getElementById("obstacle");
+  const scoreText = document.getElementById("score");
+  let score = 0;
+  let isJumping = false;
+
+  // Lompat
+  function jump() {
+    if (isJumping) return;
+    isJumping = true;
+    frog.classList.add("jump");
+
+    setTimeout(() => {
+      frog.classList.remove("jump");
+      isJumping = false;
+    }, 500);
+  }
+
+  document.addEventListener("keydown", jump);
+  document.addEventListener("click", jump);
+
+  // Cek tabrakan & skor
+  setInterval(() => {
+    let frogTop = parseInt(window.getComputedStyle(frog).getPropertyValue("bottom"));
+    let obstacleLeft = obstacle.getBoundingClientRect().left;
+    let frogLeft = frog.getBoundingClientRect().left;
+
+    if (obstacleLeft < frogLeft + 40 && obstacleLeft > frogLeft && frogTop < 40) {
+      alert("Game Over!\nSkor kamu: " + score);
+      score = 0;
+    }
+
+    score++;
+    scoreText.innerText = "Skor: " + score;
+  }, 100);
+</script>
+
+</body>
+</html>
